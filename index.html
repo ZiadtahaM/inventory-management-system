@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inventory-management-system</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>inventory-management-system</h1>
+<p class="desc">Enterprise inventory management desktop system built in JavaFX 17 and GoF design</p>
+
+<article><h1>Inventory Management System (JavaFX &amp; GoF Design Patterns)</h1>
+<p>Enterprise desktop inventory and supplier management application built in Java 19 and JavaFX 17, demonstrating strict object-oriented architecture and Gang of Four (GoF) structural and creational design patterns.</p>
+<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">graph</span> <span class="pl-c1">TD</span>
+    <span class="pl-ent">UI</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>JavaFX UI Controller<span class="pl-pds"><span class="pl-sg">]</span></span></span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Proxy</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Authentication &amp; Access Proxy<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Proxy</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Service</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Inventory Management Service<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Service</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Singleton</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Inventory Catalog Singleton<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Service</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Factory</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Product &amp; Supplier Factory<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Service</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Adapter</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Legacy Item Adapter<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Service</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Prototype</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Product Prototype Cloner<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Singleton</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Storage</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[(</span></span>Catalog State<span class="pl-pds"><span class="pl-sg">)]</span></span></span></pre></div>
+<h2>Architectural Overview</h2>
+<p>This system coordinates inventory tracking, product cataloging, supplier workflows, and stock auditing. Business logic is organized through modular packages implementing standard Gang of Four design patterns to enforce loose coupling and maintainability:</p>
+<ul>
+<li><strong>Factory Pattern (<code class="notranslate">factory.products</code>, <code class="notranslate">factory.suppliers</code>)</strong>: Encapsulates entity instantiation logic, decoupling caller code from concrete product and vendor classes.</li>
+<li><strong>Proxy Pattern (<code class="notranslate">proxy.AuthenticationProxy</code>)</strong>: Intercepts privileged operations, validating user roles and auditing mutations before delegating to target services.</li>
+<li><strong>Singleton Pattern (<code class="notranslate">singleton.InventoryCatalog</code>)</strong>: Enforces single-instance integrity for global product registries and stock quantity indices.</li>
+<li><strong>Adapter Pattern (<code class="notranslate">adapter.LegacyItemAdapter</code>)</strong>: Translates legacy SKU data structures into standardized inventory representations.</li>
+<li><strong>Prototype Pattern (<code class="notranslate">prototype.ProductCloner</code>)</strong>: Enables rapid cloning of complex product records with pre-configured category specifications.</li>
+</ul>
+<h2>Technology Stack</h2>
+<ul>
+<li><strong>Runtime</strong>: Java 19 (LTS build target)</li>
+<li><strong>GUI Framework</strong>: JavaFX 17 (<code class="notranslate">javafx-controls</code>, <code class="notranslate">javafx-graphics</code>)</li>
+<li><strong>Build System</strong>: Apache Maven 3.8+</li>
+<li><strong>Architecture</strong>: Model-View-Controller (MVC) with GoF Pattern Layering</li>
+</ul>
+<h2>Project Structure</h2>
+<pre class="notranslate"><code class="notranslate">inventory-management-system/
+├── pom.xml                                    # Maven configuration &amp; JavaFX dependencies
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       ├── com/mycompany/inventorymanagementsystem/
+│   │       │   └── InventoryManagementSystem.java # Core JavaFX application lifecycle
+│   │       ├── adapter/                       # GoF Adapter implementation
+│   │       ├── factory/                       # Creational factories (products, suppliers)
+│   │       ├── prototype/                     # Object cloning prototypes
+│   │       ├── proxy/                         # Access control and audit proxies
+│   │       ├── singleton/                     # Centralized catalog singletons
+│   │       └── ui/                            # JavaFX scene builders and controllers
+│   └── test/                                  # Unit tests
+</code></pre>
+<h2>Building and Running</h2>
+<h3>Prerequisites</h3>
+<ul>
+<li>Java Development Kit (JDK) 19 or higher</li>
+<li>Apache Maven 3.8+</li>
+</ul>
+<h3>Compilation &amp; Launch</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Clean and compile</span>
+mvn clean compile
+
+<span class="pl-c"><span class="pl-c">#</span> Launch the JavaFX application</span>
+mvn exec:java</pre></div></article>
+<footer><a href="https://github.com/ZiadtahaM/inventory-management-system">View on GitHub</a></footer>
+</main></body></html>
